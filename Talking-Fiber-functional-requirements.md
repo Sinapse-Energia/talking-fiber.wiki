@@ -26,46 +26,46 @@ Here are explained the functional requirements related with Talking Fiber device
 
 # Start 
 
-1. The device shall be physically programmed with the Bootloader
-2. After connect the device, the Bootloader shall download the Client firmware
-3. The device shall have the NVM empty and start with values set in compilation time
-4. The device shall be is state "Listen" until is set and restarted
-5. The device shall be set by the user
-6. After each configuration command, the device shall update the Context, the NVM and the Interruptions / RTC
+8. The device shall be physically programmed with the Bootloader
+9. After connect the device, the Bootloader shall download the Client firmware
+10. The device shall have the NVM empty and start with values set in compilation time
+11. The device shall be is state "Listen" until is set and restarted
+12. The device shall be set by the user
+13. After each configuration command, the device shall update the Context, the NVM and the Interruptions / RTC
 
 # Normal behaviour
 
-1. By default, the device shall be in "Idle" state
-2. The device shall set all the peripheral disconnected in "Idle" state
+14. By default, the device shall be in "Idle" state
+15. The device shall set all the peripheral disconnected in "Idle" state
 
 ## Sampling state
 
-3. Each `t_sampling` the device shall be in "Sampling" state
-4. In "Sampling" state, the device shall connect the SB peripheral (photo-diode)
-5. In "Sampling" state, the device shall read the photo-diode
-6. In "Sampling" state, the device shall save the value of the photodiode in Context and NVM
-7. In "Sampling" state, the device shall generate an alert if measured power is out of `[threshold_min,threshold_max]`
-8. In "Sampling" state, the device shall connect the transceiver, connect to MQTT Broker and publish a message if an alert is generated. Avoid subscription if possible
+16. Each `t_sampling` the device shall be in "Sampling" state
+17. In "Sampling" state, the device shall connect the SB peripheral (photo-diode)
+18. In "Sampling" state, the device shall read the photo-diode
+19. In "Sampling" state, the device shall save the value of the photodiode in Context and NVM
+20. In "Sampling" state, the device shall generate an alert if measured power is out of `[threshold_min,threshold_max]`
+21. In "Sampling" state, the device shall connect the transceiver, connect to MQTT Broker and publish a message if an alert is generated. Avoid subscription if possible
 
 ## Send status state
 
-9. Each `period`, starting at `ts_start` the device shall be in "Send Status" state
-10. In "Send Status" state, the device shall connect the transceiver and connect to MQTT Broker performing subscription to required topics
-11. In "Send Status" state, the device shall composed the status message and publish it
-12. In "Send Status" state, after publish the message, the device should be in "Listen" state during `ts_listen`
+22. Each `period`, starting at `ts_start` the device shall be in "Send Status" state
+23. In "Send Status" state, the device shall connect the transceiver and connect to MQTT Broker performing subscription to required topics
+24. In "Send Status" state, the device shall composed the status message and publish it
+25. In "Send Status" state, after publish the message, the device should be in "Listen" state during `ts_listen`
 
 ## Listen state
 
-13. If "Listen" state is enabled, the device shall be in "Listen" state each day at `TL_start` during `TL_listen`
-14. In "Listen" state, the device shall connect the transceiver and connect to MQTT Broker performing subscription to required topics
-15. In "Listen" state, the device could receive commands to modify its configuration
-16. In "Listen" state, after each configuration command, the device shall update the Context, the NVM and the Interruptions / RTC
+26. If "Listen" state is enabled, the device shall be in "Listen" state each day at `TL_start` during `TL_listen`
+27. In "Listen" state, the device shall connect the transceiver and connect to MQTT Broker performing subscription to required topics
+28. In "Listen" state, the device could receive commands to modify its configuration
+29. In "Listen" state, after each configuration command, the device shall update the Context, the NVM and the Interruptions / RTC
 
 # Update
 
-1. In "Listen" state, the device can receive a message to trigger up the Bootloader
-2. In "Listen" state, the device can receive a message to delete the NVM and use the default values
-3. In "Listen" state, the device can receive a message to restart the device 
-4. During each start, the Bootloader check the `update_fw` trigger, if is enabled, the device shall download the firmware available in the server and start with the new firmware but the current Context. 
+30. In "Listen" state, the device can receive a message to trigger up the Bootloader
+31. In "Listen" state, the device can receive a message to delete the NVM and use the default values
+32. In "Listen" state, the device can receive a message to restart the device 
+33. During each start, the Bootloader check the `update_fw` trigger, if is enabled, the device shall download the firmware available in the server and start with the new firmware but the current Context. 
 
   
