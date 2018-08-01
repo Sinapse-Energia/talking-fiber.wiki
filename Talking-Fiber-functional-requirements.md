@@ -1,6 +1,18 @@
 # Introduction
 
 Here are explained the functional requirements related with Talking Fiber device
+
+# Overview of the system behavior
+
+## State diagram
+
+![State diagram](https://github.com/Sinapse-Energia/talking-fiber/blob/master/Talking%20%20fiber%20state%20diagram.png)
+
+## Timing diagram
+
+![Timing diagram](https://github.com/Sinapse-Energia/talking-fiber/blob/master/Talking%20fiber%20timing%20diagram.png)
+
+
  
 # Cross-sectional requirements
 
