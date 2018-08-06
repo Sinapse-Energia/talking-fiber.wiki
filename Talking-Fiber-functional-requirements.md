@@ -6,11 +6,11 @@ Here are explained the functional requirements related with Talking Fiber device
 
 ## State diagram
 
-![State diagram](https://github.com/Sinapse-Energia/talking-fiber/blob/master/Talking%20%20fiber%20state%20diagram.png)
+![State diagram](https://github.com/Sinapse-Energia/talking-fiber/blob/master/Doc/Talking%20%20fiber%20state%20diagram.png)
 
 ## Timing diagram
 
-![Timing diagram](https://github.com/Sinapse-Energia/talking-fiber/blob/master/Talking%20fiber%20timing%20diagram.png)
+![Timing diagram](https://github.com/Sinapse-Energia/talking-fiber/blob/master/Doc/Talking%20fiber%20timing%20diagram.png)
 
 
  
