@@ -45,11 +45,11 @@ Here are explained the functional requirements related with Talking Fiber device
 18. In "Sampling" state, the device shall read the photo-diode
 19. In "Sampling" state, the device shall save the value of the photodiode in Context and NVM
 20. In "Sampling" state, the device shall generate an alert if measured power is out of `[threshold_min,threshold_max]`
-21. In "Sampling" state, the device shall connect the transceiver, connect to MQTT Broker (n_sampling tries) and publish a message if an alert is generated. Avoid subscription if possible
+21. In "Sampling" state, the device shall connect the transceiver, connect to MQTT Broker and publish a message if an alert is generated. The alert message should be always published so there are not maximun n_tries Avoid subscription if possible
 
 ## Send status state
 
-22. Each `period`, starting at `ts_start` the device shall be in "Send Status" state
+22. Each `period`, starting at `ts_start == 00:00` the device shall be in "Send Status" state
 23. In "Send Status" state, the device shall connect the transceiver and connect to MQTT Broker (n_sending tries) performing subscription to required topics
 24. In "Send Status" state, the device shall composed the status message and publish it
 25. In "Send Status" state, after publish the message, the device should be in "Listen" state during `ts_listen`
